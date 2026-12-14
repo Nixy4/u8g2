@@ -38,7 +38,7 @@
 
 ## 4. 版本与依赖
 
-- ESP-IDF: `>= 5.0`
+- ESP-IDF: `>= 5.3`（`esp_driver_gpio` / `esp_driver_i2c` / `esp_driver_spi` 拆分组件自 IDF 5.3 起才提供；IDF 6.x 已验证）
 - 组件元数据见 `idf_component.yml`
 
 ## 5. Kconfig 驱动选择（新增）

@@ -217,6 +217,9 @@ if(EXISTS "${CMAKE_CURRENT_LIST_DIR}/src/port")
 endif()
 
 if(DEFINED ESP_PLATFORM AND COMMAND idf_component_register)
+	# src/port/*.c 直接包含 driver/gpio.h。IDF 6.x 起该头文件不再经 `driver` 间接透传，
+	# 必须显式依赖 esp_driver_gpio，否则报
+	# "fatal error: driver/gpio.h: No such file or directory"（见 issue #1）。
 	idf_component_register(
 		SRCS ${U8G2_SOURCES}
 		INCLUDE_DIRS ${U8G2_INCLUDE_DIRS}
